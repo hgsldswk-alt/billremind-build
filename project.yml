@@ -1,0 +1,115 @@
+name: BillRemind
+options:
+  deploymentTarget:
+    iOS: '17.0'
+  developmentLanguage: en
+  knownRegions: [en, zh-Hans, zh-Hant, ja]
+settings:
+  base:
+    APP_ID: com.hgsldswk.billremind
+    APP_STORE_ID: "6843050320"
+    MARKETING_VERSION: '1.0'
+    CURRENT_PROJECT_VERSION: '1'
+    SWIFT_VERSION: '5.0'
+targets:
+  BillRemind:
+    type: application
+    platform: iOS
+    sources: [BillRemind, Shared]
+    dependencies:
+      - target: BillRemindWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID)
+        TARGETED_DEVICE_FAMILY: '1'
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: BillRemind AppStore
+    entitlements:
+      path: BillRemind/BillRemind.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hgsldswk.billremind]
+    info:
+      path: BillRemind/Info.plist
+      properties:
+        CFBundleDisplayName: Bill Reminder
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSFaceIDUsageDescription: Unlock Bill Reminder with Face ID.
+        NSLocalNetworkUsageDescription: Find nearby devices to sync your bills when you choose to connect.
+        NSBonjourServices: ['_duelist-sync._tcp']
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        APP_STORE_ID: $(APP_STORE_ID)
+  BillRemindWidget:
+    type: app-extension
+    platform: iOS
+    sources: [BillRemindWidget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).widget
+        TARGETED_DEVICE_FAMILY: '1'
+        SKIP_INSTALL: YES
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Apple Distribution
+          PROVISIONING_PROFILE_SPECIFIER: BillRemind Widget AppStore
+    entitlements:
+      path: BillRemindWidget/BillRemindWidget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.hgsldswk.billremind]
+    info:
+      path: BillRemindWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Bill Reminder
+        CFBundleDevelopmentRegion: en
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+  BillRemindTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [BillRemindTests]
+    dependencies:
+      - target: BillRemind
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+  BillRemindUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [BillRemindUITests]
+    dependencies:
+      - target: BillRemind
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: BillRemind
+schemes:
+  BillRemind:
+    build:
+      targets:
+        BillRemind: all
+        BillRemindTests: [test]
+    test:
+      config: Debug
+      targets: [BillRemindTests]
+  BillRemindUI:
+    build:
+      targets:
+        BillRemind: all
+        BillRemindUITests: [test]
+    test:
+      config: Debug
+      targets: [BillRemindUITests]

@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "帳單提醒";
+"NSFaceIDUsageDescription" = "用 Face ID 解鎖帳單提醒。";
+"NSLocalNetworkUsageDescription" = "在你選擇連線時尋找鄰近裝置，用於同步帳單。";

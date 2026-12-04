@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Bill Reminder";
+"NSFaceIDUsageDescription" = "Unlock Bill Reminder with Face ID.";
+"NSLocalNetworkUsageDescription" = "Find nearby devices to sync your bills when you choose to connect.";
